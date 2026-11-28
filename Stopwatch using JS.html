@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>stopwatch</title>
+    </head>
+    <body>
+        <div class="wrapper">
+            <h1>stopwatch</h1>
+            <p><span id="seconds">00</span>:<span id="milliseconds">00</span></p>
+            <button id="button-start">start</button>
+            <button id="button-stop">stop</button>
+            <button id="button-reset">reset</button>
+        </div>
+        <script>
+            window.onload=function(){
+                let seconds =0;
+                let milliseconds=0;
+                const appendMilliseconds=document.getElementById("milliseconds");
+                   const appendSeconds=document.getElementById("seconds");
+                      const buttonStart=document.getElementById("button-start");
+                         const buttonStop=document.getElementById("button-stop");
+                            const buttonReset=document.getElementById("button-reset");
+                      var intervalId=null;
+
+
+                      function formatTwoDigits(value){
+                        return value<10?"0"+value:String(value);
+                      }
+                      function updateDisplay(){
+                        appendSeconds.innerHTML=formatTwoDigits(seconds);
+                        appendMilliseconds.innerHTML=formatTwoDigits(milliseconds);
+                      }
+                      function startTimer(){
+                        milliseconds++;
+                        if(milliseconds>99){
+                            seconds++;
+                            milliseconds=0;
+                        }
+                        updateDisplay();
+                      }
+                      buttonStart.onclick=function(){
+                        clearInterval(intervalId);
+                        intervalId=setInterval(startTimer,10);
+                      };
+                      buttonStop.onclick=function(){
+                        clearInterval(intervalId);
+                      };
+                      buttonReset.onclick=function(){
+                        clearInterval(intervalId);
+                        milliseconds=0;
+                        seconds=0;
+                        updateDisplay(); 
+                      }
+                      updateDisplay(); 
+
+            }
+        </script>
+    </body>
+</html>
