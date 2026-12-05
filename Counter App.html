@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: sans-serif; text-align: center; margin-top: 100px;">
+
+  <h1 id="count">0</h1>
+  <button onclick="update(-1)">-</button>
+  <button onclick="update(0)">Reset</button>
+  <button onclick="update(1)">+</button>
+
+  <script>
+    let count = 0;
+    function update(val) {
+      count = val === 0 ? 0 : count + val;      document.getElementById('count').textContent = count;
+    }
+  </script>
+
+</body>
+</html>
